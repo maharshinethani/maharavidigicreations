@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Loader2, FolderKanban, Inbox, Globe, Newspaper, Activity } from 'lucide-react';
+import { Loader2, FolderKanban, Inbox, Globe, Newspaper, Activity, ExternalLink } from 'lucide-react';
 import { PageHeader } from '@/admin/components/ui';
 import { sb } from '@/lib/dataClient';
 import { useAuth } from '@/lib/authContext';
 import type { Enquiry } from '@/types';
 
 interface Stat { label: string; value: number; icon: typeof FolderKanban }
+
+const GA4_MEASUREMENT_ID = 'G-H2S7JMF1HY';
 
 export default function Dashboard() {
   const [stats, setStats] = useState<Stat[]>([
@@ -96,11 +98,26 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="card-surface mt-6 p-6">
-            <h2 className="font-semibold text-coolwhite">Traffic Analytics</h2>
-            <p className="mt-2 text-sm text-muted-text">
-              Connect a Google Analytics 4 Measurement ID in Settings to see visitor traffic here. This dashboard shows real counts only — nothing is estimated or fabricated.
-            </p>
+          <div className="card-surface mt-6 flex flex-wrap items-center justify-between gap-4 p-6">
+            <div>
+              <div className="flex items-center gap-2.5">
+                <h2 className="font-semibold text-coolwhite">Traffic Analytics</h2>
+                <span className="rounded-full bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[11px] text-cyan-300">
+                  {GA4_MEASUREMENT_ID} · Active
+                </span>
+              </div>
+              <p className="mt-2 text-sm text-muted-text">
+                GA4 tracking is live. Open Google Analytics Realtime for active visitors, and use the cards above for real Supabase counts.
+              </p>
+            </div>
+            <a
+              href="https://analytics.google.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-4 py-2.5 text-sm font-medium text-cyan-200 transition hover:bg-cyan-500/25"
+            >
+              Open Google Analytics <ExternalLink size={15} />
+            </a>
           </div>
         </>
       )}
