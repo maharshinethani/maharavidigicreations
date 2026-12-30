@@ -1,0 +1,4 @@
+project_id = "maharavi-digi-solutions"
+
+[functions.send-admin-notification]
+verify_jwt = false

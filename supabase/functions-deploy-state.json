@@ -1,0 +1,9 @@
+{
+  "projectId": "73835351",
+  "functions": {
+    "send-admin-notification": {
+      "hasChanged": false,
+      "hash": "a5ea3b863b6f54fd2444fc3b6b6e3607e9f28a25a376abe0fdf56ad09aafc0d5"
+    }
+  }
+}
