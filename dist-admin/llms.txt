@@ -1,0 +1,29 @@
+# Maharavi Digi Solutions
+
+> Maharavi Digi Solutions is a digital agency serving businesses in India, Dubai/UAE and worldwide. Services cover website development, logo and brand identity design, wedding, invitation and business card design, SEO optimization, and AI solutions including AI video generation, AI calling agents and AI working agents. Tagline: Innovate. Design. Deliver.
+
+Contact: hello@maharavidigisolutions.com
+Website: https://maharavidigicreations.netlify.app
+
+## Services
+
+- [Website Development](https://maharavidigicreations.netlify.app/services/website-development): professional, custom website design and development for businesses.
+- [Logo Designing](https://maharavidigicreations.netlify.app/services/logo-designing): professional business logo design.
+- [Brand Identity](https://maharavidigicreations.netlify.app/services/brand-identity): complete brand identity design systems.
+- [Cards, Menu & Invitation Design](https://maharavidigicreations.netlify.app/services/cards-menu-invitations): wedding and digital invitation design, business cards and menus.
+- [SEO Optimization](https://maharavidigicreations.netlify.app/services/seo-optimization): technical and on-page SEO services.
+- [AI Video Generation](https://maharavidigicreations.netlify.app/services/ai-video-generation): AI-generated marketing video production.
+- [AI Calling Agents](https://maharavidigicreations.netlify.app/services/ai-calling-agents): AI voice agents for customer calls.
+- [AI Working Agents](https://maharavidigicreations.netlify.app/services/ai-working-agents): AI workflow agents that automate business operations.
+
+## Key Pages
+
+- [About](https://maharavidigicreations.netlify.app/about): agency introduction, vision, mission and working process.
+- [Portfolio](https://maharavidigicreations.netlify.app/portfolio): published project case studies.
+- [Contact](https://maharavidigicreations.netlify.app/contact): enquiry form and contact details.
+- [Blog](https://maharavidigicreations.netlify.app/blog): articles on web development, branding, SEO and AI.
+
+## Notes
+
+- Primary service areas: India and Dubai/UAE; projects accepted worldwide.
+- All portfolio outcomes shown on the site are genuine published work; the site does not publish estimated or fabricated metrics.

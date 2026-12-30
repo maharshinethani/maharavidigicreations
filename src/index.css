@@ -96,15 +96,17 @@ h1, h2, h3, h4 {
   border-radius: 0.75rem;
   font-weight: 600;
   font-size: 0.95rem;
-  background: linear-gradient(135deg, #38bdf8, #6f68d8);
-  color: #020617;
+  background: linear-gradient(135deg, #075985, #3730a3);
+  color: #ffffff;
+  border: 1px solid rgba(99, 102, 241, 0.3);
   transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+  box-shadow: 0 6px 18px rgba(30, 64, 175, 0.25);
 }
+
 .btn-primary:hover {
+  background: linear-gradient(135deg, #0369a1, #4338ca);
+  box-shadow: 0 8px 22px rgba(56, 189, 248, 0.2);
   transform: translateY(-2px);
-  filter: brightness(1.08);
-  box-shadow: 0 14px 34px rgba(56, 189, 248, 0.35);
 }
 .btn-primary:active {
   transform: translateY(0);

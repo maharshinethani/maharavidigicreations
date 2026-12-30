@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Maharavi Admin</string>
-    <string name="title_activity_main">Maharavi Admin</string>
+    <string name="app_name">mradmin</string>
+    <string name="title_activity_main">mradmin</string>
     <string name="package_name">com.maharavidigisolutions.admin</string>
     <string name="custom_url_scheme">com.maharavidigisolutions.admin</string>
 </resources>
+

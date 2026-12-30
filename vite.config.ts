@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => ({
   build: {
     outDir: mode === 'android' ? 'dist-admin' : 'dist',
     emptyOutDir: true,
-    copyPublicDir: mode !== 'android',
+    copyPublicDir: true,
     rollupOptions: {
       input:
         mode === 'android'

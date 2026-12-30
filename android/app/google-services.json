@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "217178630571",
+    "project_id": "maharavi-admin",
+    "storage_bucket": "maharavi-admin.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:217178630571:android:2f7e75b0b6fa73961c8aee",
+        "android_client_info": {
+          "package_name": "com.maharavidigisolutions.admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBd2aCj7HiVMzO6IDzVrR3caPQezguBSUU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

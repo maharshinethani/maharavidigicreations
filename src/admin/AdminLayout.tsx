@@ -1,13 +1,26 @@
-import { type ReactNode, useEffect } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';import {
-  LayoutDashboard, Globe, FolderKanban, Layers, Image as ImageIcon, Star, HelpCircle,
-  Newspaper, Inbox, Mail, Search as SearchIcon, BarChart3, Settings as SettingsIcon,
-  Users, LogOut, Menu, ExternalLink,
+import { type ReactNode, useEffect, useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import {
+  LayoutDashboard,
+  Globe,
+  FolderKanban,
+  Layers,
+  Image as ImageIcon,
+  Star,
+  HelpCircle,
+  Newspaper,
+  Inbox,
+  Mail,
+  Search as SearchIcon,
+  BarChart3,
+  Settings as SettingsIcon,
+  Users,
+  LogOut,
+  Menu,
+  ChevronRight,
+  X,
 } from 'lucide-react';
-import { useState } from 'react';
 import { useAuth } from '@/lib/authContext';
-import { deleteDeviceToken } from '@/mobile/pushToken';
-import { Logo } from '@/components/layout/Navbar';
 
 const NAV = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -26,14 +39,30 @@ const NAV = [
   { to: '/admin/users', label: 'Admin Users', icon: Users },
 ];
 
+function BrandLockup({ mobile = false }: { mobile?: boolean }) {
+  return (
+    <div
+      className={
+        mobile
+          ? 'ml-2.5 flex flex-col justify-center min-w-0 select-none leading-none'
+          : 'ml-3 flex flex-col justify-center min-w-0 select-none leading-none'
+      }
+    >
+      <span className="leading-tight">
+        <span className="block font-display font-semibold text-coolwhite text-base">MAHARAVI</span>
+        <span className="block text-[10px] font-semibold tracking-[0.22em] uppercase text-muted-text">
+          Digi Creations
+        </span>
+      </span>
+    </div>
+  );
+}
+
 export default function AdminLayout({ children }: { children: ReactNode }) {
   const { user, isAdmin, loading, roleLoading, signOut } = useAuth();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  // Session and role restore asynchronously on refresh; wait for both to
-  // settle before deciding anything, so a valid admin is never bounced
-  // to login while the profiles role check is still in flight.
   const pending = loading || (!!user && roleLoading);
 
   useEffect(() => {
@@ -42,28 +71,45 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     }
   }, [pending, user, isAdmin, navigate]);
 
-  if (pending) {
-    return (
-      <div className="min-h-screen bg-midnight-deep flex items-center justify-center">
-        <div className="h-10 w-10 rounded-full border-2 border-cyan-accent border-t-transparent animate-spin" />
-      </div>
-    );
-  }
+  if (pending) return null;
 
   if (!user || !isAdmin) return null;
+
+  const handleLogout = async () => {
+    setSidebarOpen(false);
+    await signOut();
+    navigate('/admin/login');
+  };
 
   return (
     <div className="min-h-screen bg-midnight-deep flex">
       <aside
-        className={`fixed lg:sticky top-0 h-screen w-64 shrink-0 border-r border-white/10 bg-midnight z-40 flex flex-col transition-transform duration-300 ${
+        className={`fixed lg:sticky top-0 h-screen w-64 shrink-0 border-r border-white/10 bg-[#050B18] z-40 flex flex-col transition-transform duration-300 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        <div className="h-16 flex items-center px-5 border-b border-white/10">
-          <Logo compact />
-          <span className="ml-3 text-sm font-semibold text-coolwhite">Admin</span>
+        <div className="h-[72px] flex items-center justify-between px-3.5 border-b border-white/10">
+          <div className="flex items-center min-w-0">
+            <button
+              onClick={() => setSidebarOpen(false)}
+              aria-label="Close admin menu"
+              title="Close menu"
+              className="lg:hidden rounded-lg p-1.5 text-muted-text hover:bg-white/10 hover:text-coolwhite transition-colors"
+            >
+              <X size={18} />
+            </button>
+            <Link to="/admin" onClick={() => setSidebarOpen(false)} className="flex items-center min-w-0">
+              <img
+                src="/logo.png"
+                alt="Maharavi Digi Creations"
+                className="h-12 w-12 shrink-0 rounded-lg object-contain  p-0.5"
+              />
+              <BrandLockup />
+            </Link>
+          </div>
         </div>
-        <nav className="flex-1 overflow-y-auto p-3 space-y-1" aria-label="Admin navigation">
+
+        <nav className="flex-1 overflow-y-auto py-3 pr-2.5 pl-1.5 space-y-0.5" aria-label="Admin navigation">
           {NAV.map(({ to, label, icon: Icon, ...rest }) => (
             <NavLink
               key={to}
@@ -71,35 +117,57 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
               end={'end' in rest ? rest.end : false}
               onClick={() => setSidebarOpen(false)}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                  isActive ? 'bg-surface text-cyan-accent' : 'text-muted-text hover:text-coolwhite hover:bg-white/5'
+                `group relative overflow-hidden flex items-center justify-between rounded-r-full rounded-l-xl pr-3 pl-3.5 py-2 text-xs font-medium transition-all ${
+                  isActive
+                    ? 'bg-cyan-500/15 text-cyan-200 border border-cyan-400/35 shadow-[0_0_20px_rgba(34,211,238,0.12)]'
+                    : 'text-muted-text hover:text-coolwhite hover:bg-white/5 border border-transparent'
                 }`
               }
             >
-              <Icon size={17} />
-              {label}
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <span className="absolute left-0 top-0 bottom-0 w-1.5 bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.9)]" />
+                  )}
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <Icon
+                      size={15}
+                      className={
+                        isActive
+                          ? 'text-cyan-300 shrink-0 drop-shadow-[0_0_8px_rgba(34,211,238,0.85)]'
+                          : 'text-muted-text group-hover:text-cyan-300 shrink-0'
+                      }
+                    />
+                    <span className="truncate">{label}</span>
+                  </span>
+                  {isActive && (
+                    <ChevronRight
+                      size={14}
+                      className="text-cyan-300 shrink-0 drop-shadow-[0_0_6px_rgba(34,211,238,0.8)]"
+                    />
+                  )}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
-        <div className="border-t border-white/10 p-3">
-          <Link to="/" className="flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm text-muted-text hover:text-coolwhite hover:bg-white/5">
-            <ExternalLink size={17} />
-            View website
-          </Link>
-          <button
-            onClick={async () => {
-              // Remove this device's FCM token while the session is still
-              // valid, so no notification is sent to a signed-out admin.
-              await deleteDeviceToken();
-              await signOut();
-              navigate('/admin/login');
-            }}
-            className="w-full flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm text-red-400 hover:bg-red-500/10 transition-colors"
-          >
-            <LogOut size={17} />
-            Logout
-          </button>
-        </div>
+
+      <div className="border-t border-white/10 p-3">
+  <div className="w-full flex items-center gap-2.5 rounded-xl px-3.5 py-2">
+    <div className="h-8 w-8 shrink-0 rounded-lg bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center">
+      <span className="text-sm font-bold text-cyan-300">M</span>
+    </div>
+
+    <div className="min-w-0">
+      <p className="truncate text-[13px] lg:text-[14px] font-semibold text-coolwhite">
+        Maharavi Admin
+      </p>
+      <p className="text-[11px] text-slate-400">
+        Administrator
+      </p>
+    </div>
+  </div>
+</div>
       </aside>
 
       {sidebarOpen && (
@@ -107,12 +175,34 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       )}
 
       <div className="flex-1 min-w-0">
-        <header className="lg:hidden sticky top-0 z-20 glass h-14 flex items-center px-4">
-          <button onClick={() => setSidebarOpen(true)} aria-label="Open admin menu" className="p-2 text-coolwhite">
+        <header className="lg:hidden sticky top-0 z-20 glass h-16 flex items-center px-3.5">
+          <button
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open admin menu"
+            className="p-2 text-coolwhite shrink-0"
+          >
             <Menu size={20} />
           </button>
-          <span className="ml-3 text-sm font-semibold text-coolwhite">Maharavi Admin</span>
+
+          <Link to="/admin" className="flex items-center min-w-0">
+            <img
+              src="/logo.png"
+              alt="Maharavi Digi Creations"
+              className="h-12 w-12 shrink-0 rounded-lg object-contain  p-0.5"
+            />
+            <BrandLockup mobile />
+          </Link>
+
+          <button
+            onClick={handleLogout}
+            aria-label="Logout"
+            title="Logout"
+            className="ml-auto rounded-lg p-2 text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors shrink-0"
+          >
+            <LogOut size={18} />
+          </button>
         </header>
+
         <div className="p-5 md:p-8 max-w-7xl">{children}</div>
       </div>
     </div>

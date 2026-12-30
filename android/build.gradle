@@ -1,6 +1,8 @@
+apply from: 'variables.gradle'
+
 ext {
-    androidxAppCompatVersion = rootProject.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.8.0'
-    cordovaAndroidVersion = rootProject.hasProperty('cordovaAndroidVersion') ? rootProject.ext.cordovaAndroidVersion : '15.1.0'
+    androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+    cordovaAndroidVersion = rootProject.ext.cordovaAndroidVersion
 }
 
 buildscript {
@@ -10,6 +12,7 @@ buildscript {
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:9.4.1'
+	classpath 'com.google.gms:google-services:4.4.4'
     }
 }
 
@@ -52,7 +55,8 @@ dependencies {
 // PLUGIN GRADLE EXTENSIONS START
 
 // PLUGIN GRADLE EXTENSIONS END
-
-for (def func : cdvPluginPostBuildExtras) {
-    func()
+if (rootProject.ext.has('cdvPluginPostBuildExtras')) {
+    for (def func : rootProject.ext.cdvPluginPostBuildExtras) {
+        func()
+    }
 }
