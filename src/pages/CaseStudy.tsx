@@ -57,19 +57,19 @@ export default function CaseStudy() {
 
   return (
     <div className="overflow-x-clip pt-16">
-      <section className="public-hero-surface relative py-20 md:py-24">
+      <section className="public-hero-surface relative py-10 md:py-12">
         <div className="container-pro">
           <Reveal>
             <nav aria-label="Breadcrumb" className="text-xs text-muted-text">
               <Link to="/" className="hover:text-cyan-accent">Home</Link> / <Link to="/portfolio" className="hover:text-cyan-accent">Portfolio</Link> / <span className="text-coolwhite">{project.title}</span>
             </nav>
             {project.project_categories && (
-              <span className="section-eyebrow mt-6">{project.project_categories.name}</span>
+              <span className="section-eyebrow mt-4">{project.project_categories.name}</span>
             )}
-            <h1 className="max-w-3xl text-4xl md:text-5xl font-semibold text-coolwhite">{project.title}</h1>
-            {project.summary && <p className="mt-5 max-w-2xl text-lg text-muted-text leading-relaxed">{project.summary}</p>}
+            <h1 className="max-w-3xl text-2xl md:text-3xl font-semibold text-coolwhite">{project.title}</h1>
+            {project.summary && <p className="mt-3 max-w-2xl text-sm md:text-base text-muted-text leading-relaxed">{project.summary}</p>}
             {project.tags?.length > 0 && (
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2">
                 {project.tags.map((t) => (
                   <span key={t} className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs text-lavender-soft">{t}</span>
                 ))}
